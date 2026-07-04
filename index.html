@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel & Tourism Management System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom dark theme colors transition */
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans" id="theme-body">
+
+    <!-- LOGIN & REGISTER SCREEN -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1920&q=80');">
+        <div class="bg-white/95 p-8 rounded-xl shadow-2xl w-full max-w-md backdrop-blur-sm relative m-4">
+            <div class="absolute top-4 right-4">
+                <button onclick="toggleLanguage()" class="bg-indigo-600 text-white px-3 py-1 rounded text-sm font-semibold hover:bg-indigo-700 transition">
+                    <i class="fa-solid fa-language mr-1"></i> <span id="login-lang-btn">मराठी</span>
+                </button>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-6 flex flex-col items-center">
+                <i class="fa-solid fa-plane-departure text-indigo-600 text-4xl mb-2"></i>
+                <span data-key="login_title">Travel & Tourism</span>
+            </h2>
+
+            <!-- LOGIN FORM -->
+            <div id="login-area">
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-semibold mb-2" data-key="username_lbl">Username</label>
+                        <input type="text" id="username" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-semibold mb-2" data-key="password_lbl">Password</label>
+                        <input type="password" id="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200" data-key="login_btn">Login</button>
+                </form>
+                
+                <p class="text-center text-sm text-gray-600 mt-4">
+                    <span data-key="no_account">Don't have an account?</span> 
+                    <button onclick="toggleAuthForms(true)" class="text-indigo-600 font-bold hover:underline" data-key="register_now_btn">Register Now</button>
+                </p>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div id="register-area" class="hidden">
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-semibold mb-1" data-key="reg_fullname">Full Name</label>
+                        <input type="text" id="reg-name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="block text-gray-700 text-sm font-semibold mb-1" data-key="username_lbl">Username</label>
+                        <input type="text" id="reg-username" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="block text-gray-700 text-sm font-semibold mb-1" data-key="reg_email">Email</label>
+                        <input type="email" id="reg-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="block text-gray-700 text-sm font-semibold mb-1" data-key="reg_phone">Phone Number</label>
+                        <input type="text" id="reg-phone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-semibold mb-1" data-key="password_lbl">Password</label>
+                        <input type="password" id="reg-password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200" data-key="register_btn">Register</button>
+                </form>
+                
+                <p class="text-center text-sm text-gray-600 mt-4">
+                    <span data-key="already_account">Already have an account?</span> 
+                    <button onclick="toggleAuthForms(false)" class="text-indigo-600 font-bold hover:underline" data-key="login_btn_toggle">Login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SCREEN -->
+    <div id="main-app" class="hidden min-h-screen flex">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-slate-900 text-white flex flex-col flex-shrink-0">
+            <div class="p-5 text-xl font-bold border-b border-slate-800 flex items-center justify-between">
+                <span><i class="fa-solid fa-compass text-indigo-400 mr-2"></i>Safar</span>
+                <span id="role-badge" class="text-xs bg-indigo-600 px-2 py-1 rounded">User</span>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <button onclick="switchTab('dashboard')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                    <i class="fa-solid fa-chart-line w-5"></i> <span data-key="nav_dashboard">Dashboard</span>
+                </button>
+                
+                <!-- User Only Tabs -->
+                <div id="user-menu" class="space-y-2">
+                    <button onclick="switchTab('destinations')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-map-location-dot w-5"></i> <span data-key="nav_destinations">Destinations</span>
+                    </button>
+                    <button onclick="switchTab('packages')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-suitcase w-5"></i> <span data-key="nav_packages">Tour Packages</span>
+                    </button>
+                    <button onclick="switchTab('booking')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-ticket w-5"></i> <span data-key="nav_live_booking">Live Booking</span>
+                    </button>
+                    <button onclick="switchTab('mybookings')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-receipt w-5"></i> <span data-key="nav_mybookings">My Bookings</span>
+                    </button>
+                    <button onclick="switchTab('hotels')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-hotel w-5"></i> <span data-key="nav_hotels">Luxury Hotels</span>
+                    </button>
+                    <button onclick="switchTab('flights')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-plane w-5"></i> <span data-key="nav_flights">Premium Flights</span>
+                    </button>
+                    <button onclick="switchTab('wishlist')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-heart w-5 text-red-500 animate-pulse"></i> <span data-key="nav_wishlist">My Wishlist</span>
+                    </button>
+                    <button onclick="switchTab('gallery')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-images w-5"></i> <span data-key="nav_gallery">Travel Gallery</span>
+                    </button>
+                    <button onclick="switchTab('profile')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-user-circle w-5"></i> <span data-key="nav_profile">My Profile</span>
+                    </button>
+                </div>
+
+                <!-- Admin Only Tabs -->
+                <div id="admin-menu" class="hidden space-y-2">
+                    <button onclick="switchTab('elite')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-crown w-5 text-yellow-400"></i> <span data-key="nav_elite">Elite Customers</span>
+                    </button>
+                    <button onclick="switchTab('ledger')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-receipt w-5"></i> <span data-key="nav_ledger">Payment Ledger</span>
+                    </button>
+                    <button onclick="switchTab('reports')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-chart-pie w-5"></i> <span data-key="nav_reports">Market Reports</span>
+                    </button>
+                    <button onclick="switchTab('settings')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-gears w-5"></i> <span data-key="nav_settings">System Settings</span>
+                    </button>
+                </div>
+
+                <!-- Common Tabs -->
+                <div class="pt-4 border-t border-slate-800 space-y-2">
+                    <button onclick="switchTab('about')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-circle-info w-5"></i> <span data-key="nav_about">About Us</span>
+                    </button>
+                    <button onclick="switchTab('contact')" class="nav-btn w-full text-left px-4 py-2.5 rounded hover:bg-slate-800 flex items-center gap-3 transition">
+                        <i class="fa-solid fa-envelope w-5"></i> <span data-key="nav_contact">Contact Us</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800">
+                <button onclick="handleLogout()" class="w-full bg-red-600 hover:bg-red-700 py-2 rounded text-center block transition font-semibold">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i> <span data-key="logout_btn">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 flex flex-col min-h-screen overflow-hidden">
+            <!-- HEADER -->
+            <header class="bg-white dark:bg-slate-800 shadow px-6 py-4 flex justify-between items-center flex-shrink-0 transition-colors" id="app-header">
+                <h1 id="page-title" class="text-2xl font-bold text-gray-800 dark:text-white" data-key="nav_dashboard">Dashboard</h1>
+                <div class="flex items-center gap-4">
+                    <!-- Light/Dark Mode Switcher -->
+                    <button onclick="toggleTheme()" class="bg-gray-100 dark:bg-slate-700 text-gray-800 dark:text-yellow-400 p-2 rounded-full transition hover:scale-110">
+                        <i class="fa-solid fa-circle-half-stroke text-lg"></i>
+                    </button>
+                    
+                    <button onclick="toggleLanguage()" class="bg-gray-200 text-gray-800 px-3 py-1.5 rounded hover:bg-gray-300 transition flex items-center gap-1">
+                        <i class="fa-solid fa-language"></i> <span id="app-lang-btn">मराठी</span>
+                    </button>
+                    
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold" id="user-avatar">U</div>
+                        <span id="user-display-name" class="font-semibold text-gray-700 dark:text-gray-200">User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT SCROLLER -->
+            <div class="flex-1 overflow-y-auto p-6" id="app-main-view">
+                
+                <!-- DASHBOARD -->
+                <div id="tab-dashboard" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-white p-6 rounded-lg shadow border-l-4 border-indigo-500">
+                            <div class="text-sm text-gray-500 font-bold uppercase" data-key="dash_tot_bookings">Total Bookings</div>
+                            <div class="text-2xl font-semibold text-gray-800 mt-2" id="stat-bookings">1</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow border-l-4 border-green-500">
+                            <div class="text-sm text-gray-500 font-bold uppercase" data-key="dash_destinations">Destinations</div>
+                            <div class="text-2xl font-semibold text-gray-800 mt-2">10+</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow border-l-4 border-yellow-500">
+                            <div class="text-sm text-gray-500 font-bold uppercase" data-key="dash_revenue">Total Revenue</div>
+                            <div class="text-2xl font-semibold text-gray-800 mt-2" id="stat-revenue">₹4,50,000</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow border-l-4 border-purple-500">
+                            <div class="text-sm text-gray-500 font-bold uppercase" data-key="dash_elite_users">Elite Customers</div>
+                            <div class="text-2xl font-semibold text-gray-800 mt-2" id="stat-elite">6</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4" data-key="dash_promo_banner_title">Welcome to Safar Tourism Management</h3>
+                        <p class="text-gray-600 mb-4" data-key="dash_promo_banner_desc">Discover your next luxury getaway. Book flights, luxury hotels, and customized tour packages in one place.</p>
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="banner" class="w-full h-64 object-cover rounded-lg">
+                    </div>
+                </div>
+
+                <!-- DESTINATIONS -->
+                <div id="tab-destinations" class="tab-content hidden space-y-6">
+                    <!-- Search and Filter Bar -->
+                    <div class="bg-white p-4 rounded-lg shadow flex flex-col md:flex-row gap-4 items-center justify-between">
+                        <div class="relative w-full md:w-72">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400"></i>
+                            <input type="text" id="dest-search" oninput="filterDestinations()" placeholder="Search destination..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="flex gap-2 w-full md:w-auto overflow-x-auto">
+                            <button onclick="filterDestCategory('All')" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700">All</button>
+                            <button onclick="filterDestCategory('Beach')" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-300">Beach</button>
+                            <button onclick="filterDestCategory('Nature')" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-300">Nature</button>
+                            <button onclick="filterDestCategory('Adventure')" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-300">Adventure</button>
+                            <button onclick="filterDestCategory('Heritage')" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-300">Heritage</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="destinations-list"></div>
+                </div>
+
+                <!-- TOUR PACKAGES -->
+                <div id="tab-packages" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="packages-list"></div>
+                </div>
+
+                <!-- LIVE BOOKING -->
+                <div id="tab-booking" class="tab-content hidden space-y-6">
+                    <div class="max-w-2xl bg-white p-6 rounded-lg shadow mx-auto">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 text-center border-b pb-3" data-key="booking_form_title">Book Your Next Adventure</h3>
+                        <form id="booking-form" onsubmit="handleNewBooking(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_name_lbl">Full Name</label>
+                                    <input type="text" id="booking-fullname" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_email_lbl">Email ID</label>
+                                    <input type="email" id="booking-email" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_dest_lbl">Select Destination/Package</label>
+                                    <select id="booking-destination" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                        <!-- Pre-populated dynamically -->
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_hotel_lbl">Select Luxury Hotel</label>
+                                    <select id="booking-hotel" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                        <!-- Pre-populated dynamically -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_date_lbl">Travel Date</label>
+                                    <input type="date" id="booking-date" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_travelers_lbl">Number of Travelers</label>
+                                    <input type="number" id="booking-travelers" min="1" max="15" value="1" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_transport_lbl">Mode of Transport</label>
+                                    <select id="booking-transport" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                        <option value="Premium Flight">Premium Flight</option>
+                                        <option value="Superfast Train">Superfast Train</option>
+                                        <option value="Luxury AC Sleeper Bus">Luxury AC Sleeper Bus</option>
+                                        <option value="Private SUV Car">Private SUV Car</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_food_lbl">Food Preference</label>
+                                    <select id="booking-food" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                        <option value="Veg">Vegetarian</option>
+                                        <option value="Non-Veg">Non-Vegetarian</option>
+                                        <option value="Jain Food">Jain Food</option>
+                                        <option value="Continental/Any">Continental / Any</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="booking_special_lbl">Special Requests</label>
+                                    <input type="text" id="booking-special" placeholder="e.g. Wheelchair, Extra Bed, Birthday Cake" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded transition shadow-md mt-4" data-key="booking_btn">Submit Booking</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- MY BOOKINGS TAB (WITH INVOICE GENERATOR) -->
+                <div id="tab-mybookings" class="tab-content hidden space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow max-w-4xl mx-auto">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4" data-key="nav_mybookings">My Bookings</h3>
+                        <div id="my-bookings-list" class="space-y-4">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LUXURY HOTELS -->
+                <div id="tab-hotels" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="hotels-list"></div>
+                </div>
+
+                <!-- PREMIUM FLIGHTS -->
+                <div id="tab-flights" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="flights-list"></div>
+                </div>
+
+                <!-- MY WISHLIST -->
+                <div id="tab-wishlist" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="wishlist-list"></div>
+                </div>
+
+                <!-- TRAVEL GALLERY -->
+                <div id="tab-gallery" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="gallery-container"></div>
+                </div>
+
+                <!-- MY PROFILE (WITH EDIT PROFILE FEATURE) -->
+                <div id="tab-profile" class="tab-content hidden space-y-6">
+                    <div class="max-w-md bg-white p-6 rounded-lg shadow mx-auto">
+                        <div id="profile-view" class="flex flex-col items-center">
+                            <div class="w-24 h-24 bg-indigo-600 text-white flex items-center justify-center rounded-full text-4xl font-bold mb-4 shadow" id="profile-avatar">U</div>
+                            <h3 class="text-2xl font-bold text-gray-800" id="profile-name">Rahul Sharma</h3>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs px-2.5 py-0.5 rounded-full font-bold mt-1" id="profile-status">Regular Customer</span>
+                            
+                            <div class="w-full mt-6 space-y-3">
+                                <div class="flex justify-between border-b pb-2"><span class="text-gray-500" data-key="profile_username">Username:</span><span class="font-semibold text-gray-800" id="profile-user">user</span></div>
+                                <div class="flex justify-between border-b pb-2"><span class="text-gray-500" data-key="profile_email">Email:</span><span class="font-semibold text-gray-800" id="profile-email-text">user@safar.com</span></div>
+                                <div class="flex justify-between border-b pb-2"><span class="text-gray-500" data-key="profile_phone">Phone:</span><span class="font-semibold text-gray-800" id="profile-phone-text">+91 98765 43210</span></div>
+                            </div>
+                            
+                            <button onclick="toggleProfileEdit(true)" class="mt-6 w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 rounded transition" data-key="profile_edit_btn">Edit Profile</button>
+                        </div>
+
+                        <div id="profile-edit" class="hidden">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4 text-center" data-key="profile_edit_title">Update Your Information</h4>
+                            <form onsubmit="saveUserProfile(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="reg_fullname">Full Name</label>
+                                    <input type="text" id="edit-name" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="reg_email">Email</label>
+                                    <input type="email" id="edit-email" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="reg_phone">Phone Number</label>
+                                    <input type="text" id="edit-phone" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded transition" data-key="profile_save_btn">Save</button>
+                                    <button type="button" onclick="toggleProfileEdit(false)" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 rounded transition" data-key="contact_cancel_btn">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ELITE CUSTOMERS -->
+                <div id="tab-elite" class="tab-content hidden space-y-6">
+                    <div class="bg-white shadow rounded-lg overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_name">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_email">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_bookings">Total Bookings</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider text-yellow-500"><i class="fa-solid fa-crown"></i> Elite Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="elite-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PAYMENT LEDGER -->
+                <div id="tab-ledger" class="tab-content hidden space-y-6">
+                    <div class="bg-white shadow rounded-lg overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_txnid">Txn ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_customer">Customer</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_item">Destination/Package</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_amount">Amount Paid</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider" data-key="table_date">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="ledger-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- MARKET REPORTS -->
+                <div id="tab-reports" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h4 class="font-bold text-gray-800 mb-4" data-key="report_heading_1">Most Popular Packages (2026)</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-semibold">Goa Beach Vacation</span><span class="text-sm text-gray-500">45%</span></div>
+                                    <div class="w-full bg-gray-200 h-2 rounded"><div class="bg-indigo-600 h-2 rounded" style="width: 45%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-semibold">Rajasthan Heritage</span><span class="text-sm text-gray-500">30%</span></div>
+                                    <div class="w-full bg-gray-200 h-2 rounded"><div class="bg-indigo-600 h-2 rounded" style="width: 30%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-semibold">Himalayan Adventure</span><span class="text-sm text-gray-500">25%</span></div>
+                                    <div class="w-full bg-gray-200 h-2 rounded"><div class="bg-indigo-600 h-2 rounded" style="width: 25%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h4 class="font-bold text-gray-800 mb-4" data-key="report_heading_2">Monthly Sales Analytics</h4>
+                            <div class="h-40 flex items-end gap-3 justify-center border-b pb-2">
+                                <div class="w-8 bg-indigo-500 h-20 rounded-t text-center"><span class="text-xs text-white">Jan</span></div>
+                                <div class="w-8 bg-indigo-500 h-28 rounded-t text-center"><span class="text-xs text-white">Feb</span></div>
+                                <div class="w-8 bg-indigo-600 h-36 rounded-t text-center"><span class="text-xs text-white">Mar</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SYSTEM SETTINGS -->
+                <div id="tab-settings" class="tab-content hidden space-y-6">
+                    <div class="max-w-xl bg-white p-6 rounded-lg shadow mx-auto">
+                        <h4 class="font-bold text-gray-800 mb-4" data-key="settings_title">Application Configuration</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-700 font-semibold" data-key="settings_maintenance">Maintenance Mode</span>
+                                <input type="checkbox" class="h-5 w-5 text-indigo-600">
+                            </div>
+                            <div class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-700 font-semibold" data-key="settings_allow_reg">Allow New User Registrations</span>
+                                <input type="checkbox" class="h-5 w-5 text-indigo-600" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABOUT US -->
+                <div id="tab-about" class="tab-content hidden space-y-8">
+                    <div class="max-w-4xl mx-auto space-y-8">
+                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-8 rounded-2xl shadow-lg text-center">
+                            <h2 class="text-3xl font-extrabold mb-2" data-key="about_title">Our Mission & Values</h2>
+                            <p class="text-indigo-100 max-w-xl mx-auto" data-key="about_desc_main">Connecting premium travelers with world-class hospitality, custom tour packages, and comfortable flight planning across beautiful horizons.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500">
+                                <div class="text-indigo-500 text-3xl mb-3"><i class="fa-solid fa-bullseye"></i></div>
+                                <h3 class="font-bold text-xl text-gray-800 mb-2" data-key="about_mission_title">Our Mission</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed" data-key="about_mission_desc">To provide seamless, highly optimized and customized premium holiday planning. We aim to take care of every micro-detail, ensuring completely comfortable transit, luxuriously selected stays, and rich cultural explorations.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-purple-500">
+                                <div class="text-purple-500 text-3xl mb-3"><i class="fa-solid fa-eye"></i></div>
+                                <h3 class="font-bold text-xl text-gray-800 mb-2" data-key="about_vision_title">Our Vision</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed" data-key="about_vision_desc">To become India's leading digital platform for curated tours. We envision travel planning that is modern, intuitive, and extremely supportive of local tourism economies, while bringing globally certified luxury service directly to your browser.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-xl shadow-md">
+                            <h3 class="text-2xl font-bold text-gray-800 text-center mb-6" data-key="about_why_choose">Why Choose Safar?</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="text-center space-y-2">
+                                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold"><i class="fa-solid fa-star"></i></div>
+                                    <h4 class="font-bold text-gray-800" data-key="about_why_1_title">Luxury Handpicked Stays</h4>
+                                    <p class="text-gray-500 text-xs" data-key="about_why_1_desc">Only verified 5-star properties are partnered for your luxury getaways.</p>
+                                </div>
+                                <div class="text-center space-y-2">
+                                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold"><i class="fa-solid fa-headset"></i></div>
+                                    <h4 class="font-bold text-gray-800" data-key="about_why_2_title">24/7 Dedicated Support</h4>
+                                    <p class="text-gray-500 text-xs" data-key="about_why_2_desc">Instant resolution assistance for in-transit modifications, flight delays, and queries.</p>
+                                </div>
+                                <div class="text-center space-y-2">
+                                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto text-lg font-bold"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <h4 class="font-bold text-gray-800" data-key="about_why_3_title">Fully Insured Safe Travels</h4>
+                                    <p class="text-gray-500 text-xs" data-key="about_why_3_desc">Complimentary premium insurance cover for delayed luggage, cancellations, and transits.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT US -->
+                <div id="tab-contact" class="tab-content hidden space-y-6">
+                    <div class="max-w-md bg-white p-6 rounded-lg shadow mx-auto">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4" data-key="contact_title">Send Us a Message</h3>
+                        <form onsubmit="alert('Message Sent successfully!'); event.preventDefault();">
+                            <div class="mb-4">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="contact_name_lbl">Name</label>
+                                <input type="text" class="w-full border rounded p-2 focus:ring focus:ring-indigo-300" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1" data-key="contact_msg_lbl">Message</label>
+                                <textarea class="w-full border rounded p-2 focus:ring focus:ring-indigo-300 h-24" required></textarea>
+                            </div>
+                            <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded transition" data-key="contact_send_btn">Send</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script>
+        const DB_VERSION = "3.2"; // Databases version logic to force auto-wipe of old blank wishlists
+
+        // EXPANDED DATA SET (10 Destinations, 8 Hotels, 12 Gallery items)
+        const initialDestinations = [
+            { id: 1, name: "Goa Beaches", cost: "₹25,000", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80", tag: "Beach" },
+            { id: 2, name: "Kashmir Valley", cost: "₹45,000", img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=500&q=80", tag: "Nature" },
+            { id: 3, name: "Kerala Backwaters", cost: "₹30,000", img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=500&q=80", tag: "Nature" },
+            { id: 4, name: "Leh Ladakh Pass", cost: "₹50,000", img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=500&q=80", tag: "Adventure" },
+            { id: 5, name: "Rajasthan Royal Palace", cost: "₹35,000", img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=500&q=80", tag: "Heritage" },
+            { id: 6, name: "Manali Sanctuary", cost: "₹28,000", img: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=500&q=80", tag: "Hill Station" },
+            { id: 7, name: "Andaman & Nicobar", cost: "₹55,000", img: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=500&q=80", tag: "Beach" },
+            { id: 8, name: "Mahabaleshwar Hills", cost: "₹18,000", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=80", tag: "Nature" },
+            { id: 9, name: "Ooty Tea Gardens", cost: "₹22,000", img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=500&q=80", tag: "Hill Station" },
+            { id: 10, name: "Darjeeling Heights", cost: "₹26,000", img: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=500&q=80", tag: "Heritage" }
+        ];
+
+        const initialHotels = [
+            { id: 101, name: "Taj Mahal Palace, Mumbai", stars: "5★ Luxury Gold", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80" },
+            { id: 102, name: "The Oberoi Udaivilas, Udaipur", stars: "5★ Royal Palace", img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=500&q=80" },
+            { id: 103, name: "Wildflower Hall, Shimla", stars: "5★ Mountain Luxury", img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=500&q=80" },
+            { id: 104, name: "Kumarakom Lake Resort, Kerala", stars: "5★ Premium Lake View", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=500&q=80" },
+            { id: 105, name: "Rambagh Palace, Jaipur", stars: "5★ Heritage Legend", img: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=500&q=80" },
+            { id: 106, name: "Khyber Himalayan Resort, Gulmarg", stars: "5★ Ski Resort Luxury", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=500&q=80" },
+            { id: 107, name: "Taj Exotica Resort, Goa", stars: "5★ Beach Luxury Spa", img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" },
+            { id: 108, name: "The Windflower Resort, Coorg", stars: "5★ Forest Wilderness", img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        const initialFlights = [
+            { id: 201, name: "Air India Elite First Class", type: "Non-stop Domestic/Intl", price: "₹25,000" },
+            { id: 202, name: "IndiGo Premium Business Class", type: "Priority Seating AC", price: "₹8,500" },
+            { id: 203, name: "Vistara Luxury Business Club", type: "Gourmet Meals Included", price: "₹18,500" },
+            { id: 204, name: "Emirates Sovereign Suite", type: "Ultra Premium First-Class", price: "₹1,25,000" },
+            { id: 205, name: "Singapore Airlines Suite Class", type: "Double Bed Cabin Suite", price: "₹1,15,000" },
+            { id: 206, name: "Qatar Airways Qsuite", type: "Award-winning Business Suite", price: "₹95,000" }
+        ];
+
+        const initialEliteCustomers = [
+            { name: "Sachin Tendulkar", email: "sachin@legend.com", bookings: 12 },
+            { name: "Virat Kohli", email: "virat@king.com", bookings: 8 },
+            { name: "Lata Mangeshkar", email: "lata@music.com", bookings: 15 },
+            { name: "Rohit Sharma", email: "rohit@hitman.com", bookings: 9 },
+            { name: "Mahendra Singh Dhoni", email: "dhoni@captain.com", bookings: 14 },
+            { name: "Aishwarya Rai", email: "aishwarya@beauty.com", bookings: 7 }
+        ];
+
+        const initialLedger = [
+            { id: "TXN1001", customer: "Sachin Tendulkar", package: "Goa Beaches Package", amount: "₹85,000", date: "2026-06-15" },
+            { id: "TXN1002", customer: "Virat Kohli", package: "Kashmir Valley Package", amount: "₹1,20,000", date: "2026-06-20" },
+            { id: "TXN1003", customer: "Lata Mangeshkar", package: "Kashmir Valley Package", amount: "₹95,000", date: "2026-06-21" },
+            { id: "TXN1004", customer: "Rohit Sharma", package: "Rajasthan Royal Palace Package", amount: "₹88,000", date: "2026-06-23" },
+            { id: "TXN1005", customer: "Mahendra Singh Dhoni", package: "Leh Ladakh Pass Package", amount: "₹1,10,000", date: "2026-06-25" },
+            { id: "TXN1006", customer: "Aishwarya Rai", package: "Kerala Backwaters Package", amount: "₹75,000", date: "2026-06-27" }
+        ];
+
+        const defaultUsers = [
+            { username: 'admin', name: 'System Administrator', role: 'admin', email: 'admin@safar.com', phone: 'N/A' },
+            { username: 'user', name: 'Rahul Sharma', role: 'user', email: 'user@safar.com', phone: '+91 98765 43210', password: 'user123' }
+        ];
+
+        const translations = {
+            en: {
+                login_title: "Travel & Tourism",
+                demo_credentials: "Demo Logins:",
+                or_register_msg: "(Or register your own name below!)",
+                username_lbl: "Username",
+                password_lbl: "Password",
+                login_btn: "Login",
+                no_account: "Don't have an account?",
+                register_now_btn: "Register Now",
+                already_account: "Already have an account?",
+                login_btn_toggle: "Login",
+                reg_fullname: "Full Name",
+                reg_email: "Email Address",
+                reg_phone: "Phone Number",
+                register_btn: "Create Account",
+                nav_dashboard: "Dashboard",
+                nav_destinations: "Destinations",
+                nav_packages: "Tour Packages",
+                nav_live_booking: "Live Booking",
+                nav_mybookings: "My Bookings",
+                nav_hotels: "Luxury Hotels",
+                nav_flights: "Premium Flights",
+                nav_wishlist: "My Wishlist",
+                nav_gallery: "Travel Gallery",
+                nav_profile: "My Profile",
+                nav_elite: "Elite Customers",
+                nav_ledger: "Payment Ledger",
+                nav_reports: "Market Reports",
+                nav_settings: "System Settings",
+                nav_about: "About Us",
+                nav_contact: "Contact Us",
+                logout_btn: "Logout",
+                dash_tot_bookings: "Total Bookings",
+                dash_destinations: "Destinations",
+                dash_revenue: "Total Revenue",
+                dash_elite_users: "Elite Customers",
+                dash_promo_banner_title: "Welcome to Safar Tourism Management",
+                dash_promo_banner_desc: "Discover your next luxury getaway. Book flights, luxury hotels, and customized tour packages in one place.",
+                booking_form_title: "Book Your Next Adventure",
+                booking_dest_lbl: "Select Destination/Package",
+                booking_date_lbl: "Travel Date",
+                booking_travelers_lbl: "Number of Travelers",
+                booking_btn: "Submit Booking",
+                booking_name_lbl: "Full Name",
+                booking_email_lbl: "Email ID",
+                booking_transport_lbl: "Mode of Transport",
+                booking_hotel_lbl: "Select Luxury Hotel",
+                booking_food_lbl: "Food Preference",
+                booking_special_lbl: "Special Requests",
+                table_name: "Name",
+                table_email: "Email",
+                table_bookings: "Total Bookings",
+                table_txnid: "Txn ID",
+                table_customer: "Customer",
+                table_item: "Destination/Package",
+                table_amount: "Amount Paid",
+                table_date: "Date",
+                report_heading_1: "Most Popular Packages (2026)",
+                report_heading_2: "Monthly Sales Analytics",
+                settings_title: "Application Configuration",
+                settings_maintenance: "Maintenance Mode",
+                settings_allow_reg: "Allow New User Registrations",
+                about_title: "Our Mission & Values",
+                about_desc_main: "Connecting premium travelers with world-class hospitality, custom tour packages, and comfortable flight planning across beautiful horizons.",
+                about_mission_title: "Our Mission",
+                about_mission_desc: "To provide seamless, highly optimized and customized premium holiday planning. We aim to take care of every micro-detail, ensuring completely comfortable transit, luxuriously selected stays, and rich cultural explorations.",
+                about_vision_title: "Our Vision",
+                about_vision_desc: "To become India's leading digital platform for curated tours. We envision travel planning that is modern, intuitive, and extremely supportive of local tourism economies, while bringing globally certified luxury service directly to your browser.",
+                about_why_choose: "Why Choose Safar?",
+                about_why_1_title: "Luxury Handpicked Stays",
+                about_why_1_desc: "Only verified 5-star properties are partnered for your luxury getaways.",
+                about_why_2_title: "24/7 Dedicated Support",
+                about_why_2_desc: "Instant resolution assistance for in-transit modifications, flight delays, and queries.",
+                about_why_3_title: "Fully Insured Safe Travels",
+                about_why_3_desc: "Complimentary premium insurance cover for delayed luggage, cancellations, and transits.",
+                contact_title: "Send Us a Message",
+                contact_name_lbl: "Name",
+                contact_msg_lbl: "Message",
+                contact_send_btn: "Send",
+                profile_username: "Username:",
+                profile_email: "Email:",
+                profile_phone: "Phone:",
+                profile_edit_btn: "Edit Profile",
+                profile_save_btn: "Save Information",
+                profile_edit_title: "Update Your Profile Information",
+                contact_cancel_btn: "Cancel"
+            },
+            mr: {
+                login_title: "प्रवास आणि पर्यटन",
+                demo_credentials: "डेमो लॉगिन माहिती:",
+                or_register_msg: "(किंवा खाली सिक्के स्वतःचे नाव नोंदवा!)",
+                username_lbl: "वापरकर्ता नाव (Username)",
+                password_lbl: "पासवर्ड",
+                login_btn: "लॉगिन करा",
+                no_account: "खाते नाही का?",
+                register_now_btn: "नवीन नोंदणी करा",
+                already_account: "आधीच खाते आहे का?",
+                login_btn_toggle: "लॉगिन करा",
+                reg_fullname: "पूर्ण नाव",
+                reg_email: "ईमेल पत्ता",
+                reg_phone: "फोन नंबर",
+                register_btn: "खाते तयार करा",
+                nav_dashboard: "मुख्य नियंत्रण (Dashboard)",
+                nav_destinations: "पर्यटन स्थळे",
+                nav_packages: "टूर पॅकेजेस",
+                nav_live_booking: "थेट बुकिंग",
+                nav_mybookings: "माझे बुकिंग्ज",
+                nav_hotels: "लक्झरी हॉटेल्स",
+                nav_flights: "प्रीमियम फ्लाईट्स",
+                nav_wishlist: "माझी आवड (Wishlist)",
+                nav_gallery: "फोटो गॅलरी",
+                nav_profile: "माझे प्रोफाईल",
+                nav_elite: "विशेष ग्राहक (Elite)",
+                nav_ledger: "पेमेंट वही (Ledger)",
+                nav_reports: "मार्केट रिपोर्ट",
+                nav_settings: "सिस्टम सेटिंग्ज",
+                nav_about: "आमच्याबद्दल माहिती",
+                nav_contact: "संपर्क साधा",
+                logout_btn: "लॉगआऊट",
+                dash_tot_bookings: "एकूण बुकिंग्स",
+                dash_destinations: "पर्यटन स्थळे",
+                dash_revenue: "एकूण कमाई (Revenue)",
+                dash_elite_users: "विशेष ग्राहक",
+                dash_promo_banner_title: "सफर पर्यटन प्रणालीमध्ये आपले स्वागत आहे",
+                dash_promo_banner_desc: "तुमच्या पुढील सुट्टीचे नियोजन करा. विमाने, लक्झरी हॉटेल्स आणि टूर पॅकेजेस एकाच ठिकाणी बुक करा.",
+                booking_form_title: "नवीन सफर बुक करा",
+                booking_dest_lbl: "ठिकाण किंवा पॅकेज निवडा",
+                booking_date_lbl: "प्रवासाची तारीख",
+                booking_travelers_lbl: "प्रवाशांची संख्या",
+                booking_btn: "बुकिंग पूर्ण करा",
+                booking_name_lbl: "पूर्ण नाव",
+                booking_email_lbl: "ईमेल आयडी",
+                booking_transport_lbl: "प्रवासाचे साधन",
+                booking_hotel_lbl: "लक्झरी हॉटेल निवडा",
+                booking_food_lbl: "जेवणाची पसंती",
+                booking_special_lbl: "विशेष मागणी",
+                table_name: "नाव",
+                table_email: "ईमेल",
+                table_bookings: "एकूण बुकिंग",
+                table_txnid: "व्यवहार आयडी",
+                table_customer: "ग्राहक",
+                table_item: "ठिकाण/पॅकेज",
+                table_amount: "भरलेली रक्कम",
+                table_date: "तारीख",
+                report_heading_1: "सर्वात लोकप्रिय पॅकेजेस (२०२६)",
+                report_heading_2: "मासिक विक्री विश्लेषण",
+                settings_title: "सिस्टम कॉन्फिगरेशन",
+                settings_maintenance: "देखभाल मोड (Maintenance)",
+                settings_allow_reg: "नवीन नोंदणीस परवानगी द्या",
+                about_title: "आमचे ध्येय आणि मूल्ये",
+                about_desc_main: "उत्कृष्ट पर्यटकांना जागतिक दर्जाची हॉटेल सेवा, कस्टमाइझ्ड टूर पॅकेज आणि आरामदायी विमान प्रवासाचे सुंदर नियोजन एकाच छताखाली मिळवून देणे.",
+                about_mission_title: "आमचे ध्येय (Mission)",
+                about_mission_desc: "अतिशय सुलभ, जलद आणि आरामदायक लक्झरी सुट्ट्यांचे नियोजन करून देणे. प्रवासापासून हॉटेलच्या वास्तव्यापर्यंतच्या प्रत्येक बारीक गोष्टीची काळजी घेणे ही आमची जबाबदारी आहे.",
+                about_vision_title: "आमचा दृष्टिकोन (Vision)",
+                about_vision_desc: "भारतातील सर्वोत्तम आणि आधुनिक ट्रॅव्हल प्लॅटफॉर्म बनणे. तंत्रज्ञानाचा वापर करून पारदर्शक, सुरक्षित आणि दर्जेदार पर्यटन सेवा थेट तुमच्या कॉम्प्युटरवर आणणे.",
+                about_why_choose: "सफर का निवडावे?",
+                about_why_1_title: "निवडक लक्झरी स्टे",
+                about_why_1_desc: "आमच्या प्लॅटफॉर्मवर फक्त प्रमाणित ५-स्टार दर्जाच्या हॉटेल्सचे पर्याय दिले जातात.",
+                about_why_2_title: "२४/७ समर्पित मदत कक्ष",
+                about_why_2_desc: "प्रवासादरम्यान उद्भवणाऱ्या कोणत्याही अडचणींसाठी थेट आणि जलद संपर्क सेवा.",
+                about_why_3_title: "सुरक्षित व विम्याची खात्री",
+                about_why_3_desc: "तुमच्या प्रवासासाठी विनामूल्य ट्रॅव्हल इन्शुरन्स कव्हर समाविष्ट आहे.",
+                contact_title: "आम्हाला संदेश पाठवा",
+                contact_name_lbl: "नाव",
+                contact_msg_lbl: "संदेश",
+                contact_send_btn: "संदेश पाठवा",
+                profile_username: "युझरनाव:",
+                profile_email: "ईमेल:",
+                profile_phone: "फोन नंबर:",
+                profile_edit_btn: "प्रोफाईल दुरुस्त करा",
+                profile_save_btn: "माहिती सेव्ह करा",
+                profile_edit_title: "प्रोफाईल माहिती दुरुस्त करा",
+                contact_cancel_btn: "रद्द करा"
+            }
+        };
+
+        let currentLang = 'en';
+        let currentUser = null;
+        let activeFilterCategory = "All";
+
+        // LOCAL STORAGE SYSTEM RESET & PRELOAD
+        function initLocalStorage() {
+            // Check database schema version. If old version exists, wipe and load fresh pre-loaded data!
+            if (localStorage.getItem('safar_db_version') !== DB_VERSION) {
+                localStorage.clear();
+                localStorage.setItem('safar_db_version', DB_VERSION);
+            }
+
+            if (!localStorage.getItem('destinations')) {
+                localStorage.setItem('destinations', JSON.stringify(initialDestinations));
+            }
+            if (!localStorage.getItem('hotels')) {
+                localStorage.setItem('hotels', JSON.stringify(initialHotels));
+            }
+            if (!localStorage.getItem('flights')) {
+                localStorage.setItem('flights', JSON.stringify(initialFlights));
+            }
+            if (!localStorage.getItem('elite_customers')) {
+                localStorage.setItem('elite_customers', JSON.stringify(initialEliteCustomers));
+            }
+            if (!localStorage.getItem('ledger')) {
+                localStorage.setItem('ledger', JSON.stringify(initialLedger));
+            }
+            // Forces Wishlist to NEVER be dry on initial loading
+            if (!localStorage.getItem('wishlist')) {
+                localStorage.setItem('wishlist', JSON.stringify([
+                    initialDestinations[0], // Goa Beaches
+                    initialDestinations[1], // Kashmir Valley
+                    initialDestinations[2]  // Kerala Backwaters
+                ]));
+            }
+            if (!localStorage.getItem('bookings')) {
+                localStorage.setItem('bookings', JSON.stringify([
+                    { 
+                        id: "BK-8021",
+                        customerName: "Rahul Sharma", 
+                        email: "user@safar.com",
+                        destination: "Goa Beaches (₹25,000)", 
+                        hotel: "Taj Mahal Palace, Mumbai",
+                        date: "2026-07-01", 
+                        travelers: "2", 
+                        transport: "Premium Flight", 
+                        food: "Veg", 
+                        special: "Window seat requested"
+                    }
+                ]));
+            }
+            if (!localStorage.getItem('registered_users')) {
+                localStorage.setItem('registered_users', JSON.stringify(defaultUsers));
+            }
+        }
+
+        // Theme Toggle Logic
+        function toggleTheme() {
+            const body = document.getElementById('theme-body');
+            const header = document.getElementById('app-header');
+            
+            body.classList.toggle('dark');
+            if (body.classList.contains('dark')) {
+                body.style.backgroundColor = "#1e293b"; // Slate-800
+                body.style.color = "#f8fafc"; // Slate-50
+                header.classList.add('bg-slate-800');
+            } else {
+                body.style.backgroundColor = "#f3f4f6"; // Gray-100
+                body.style.color = "#1f2937"; // Gray-800
+                header.classList.remove('bg-slate-800');
+            }
+        }
+
+        // Switch login and register views
+        function toggleAuthForms(showRegister) {
+            if (showRegister) {
+                document.getElementById('login-area').classList.add('hidden');
+                document.getElementById('register-area').classList.remove('hidden');
+            } else {
+                document.getElementById('login-area').classList.remove('hidden');
+                document.getElementById('register-area').classList.add('hidden');
+            }
+        }
+
+        // Registration Logic
+        function handleRegister(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('reg-name').value;
+            const username = document.getElementById('reg-username').value.trim().toLowerCase();
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-password').value;
+
+            let users = JSON.parse(localStorage.getItem('registered_users')) || [];
+
+            if (users.some(u => u.username === username)) {
+                alert("Username already exists!");
+                return;
+            }
+
+            const newUser = {
+                username: username,
+                name: fullName,
+                role: 'user',
+                email: email,
+                phone: phone,
+                password: password
+            };
+
+            users.push(newUser);
+            localStorage.setItem('registered_users', JSON.stringify(users));
+
+            // Sync with Elite Customers database
+            let elite = JSON.parse(localStorage.getItem('elite_customers')) || [];
+            elite.push({ name: fullName, email: email, bookings: 0 });
+            localStorage.setItem('elite_customers', JSON.stringify(elite));
+
+            alert("Registration successful! You can now log in.");
+            document.getElementById('register-form').reset();
+            toggleAuthForms(false);
+        }
+
+        // Language Switcher
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'mr' : 'en';
+            document.getElementById('login-lang-btn').innerText = currentLang === 'en' ? 'मराठी' : 'English';
+            document.getElementById('app-lang-btn').innerText = currentLang === 'en' ? 'मराठी' : 'English';
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-key]').forEach(elem => {
+                const key = elem.getAttribute('data-key');
+                if (translations[currentLang][key]) {
+                    elem.innerText = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Authentication Login Controller
+        function handleLogin(event) {
+            event.preventDefault();
+            const userInp = document.getElementById('username').value.trim().toLowerCase();
+            const passInp = document.getElementById('password').value;
+
+            let users = JSON.parse(localStorage.getItem('registered_users')) || [];
+            let foundUser = users.find(u => u.username === userInp);
+
+            if (userInp === 'admin' && passInp === 'admin123') {
+                foundUser = { username: 'admin', name: 'System Administrator', role: 'admin', email: 'admin@safar.com', phone: 'N/A' };
+            }
+
+            if (foundUser) {
+                if (foundUser.username === 'admin' && passInp === 'admin123') {
+                    currentUser = foundUser;
+                } else if (foundUser.password === passInp) {
+                    currentUser = foundUser;
+                } else {
+                    alert("Incorrect Password!");
+                    return;
+                }
+            } else {
+                alert("User not found!");
+                return;
+            }
+
+            // Show Application dashboard
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            
+            updateHeaderUserInfo();
+            
+            if (currentUser.role === 'admin') {
+                document.getElementById('admin-menu').classList.remove('hidden');
+                document.getElementById('user-menu').classList.add('hidden');
+                document.getElementById('role-badge').innerText = "Admin";
+                document.getElementById('role-badge').className = "text-xs bg-red-600 px-2 py-1 rounded";
+            } else {
+                document.getElementById('admin-menu').classList.add('hidden');
+                document.getElementById('user-menu').classList.remove('hidden');
+                document.getElementById('role-badge').innerText = "User";
+                document.getElementById('role-badge').className = "text-xs bg-indigo-600 px-2 py-1 rounded";
+            }
+            
+            populateBookingDropdowns();
+            switchTab('dashboard');
+            updateStats();
+        }
+
+        function updateHeaderUserInfo() {
+            document.getElementById('user-display-name').innerText = currentUser.name;
+            document.getElementById('user-avatar').innerText = currentUser.name.charAt(0).toUpperCase();
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('username').value = "";
+            document.getElementById('password').value = "";
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+            toggleAuthForms(false);
+        }
+
+        // TAB SWITCHER
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('hover:bg-slate-800');
+            });
+            
+            const tabKey = "nav_" + (tabId === 'elite' ? 'elite' : tabId);
+            if (translations[currentLang][tabKey]) {
+                document.getElementById('page-title').innerText = translations[currentLang][tabKey];
+                document.getElementById('page-title').setAttribute('data-key', tabKey);
+            }
+
+            if (tabId === 'destinations') loadDestinations();
+            if (tabId === 'packages') loadPackages();
+            if (tabId === 'hotels') loadHotels();
+            if (tabId === 'flights') loadFlights();
+            if (tabId === 'wishlist') loadWishlist();
+            if (tabId === 'gallery') loadGallery();
+            if (tabId === 'profile') loadUserProfile();
+            if (tabId === 'booking') loadPreFilledBooking();
+            if (tabId === 'mybookings') loadMyBookings();
+            if (tabId === 'elite') loadEliteTable();
+            if (tabId === 'ledger') loadLedgerTable();
+        }
+
+        // POPULATE LIVE BOOKING INPUT FIELDS
+        function populateBookingDropdowns() {
+            const destSelect = document.getElementById('booking-destination');
+            const hotelSelect = document.getElementById('booking-hotel');
+            const dests = JSON.parse(localStorage.getItem('destinations')) || [];
+            const hotels = JSON.parse(localStorage.getItem('hotels')) || [];
+
+            destSelect.innerHTML = "";
+            hotelSelect.innerHTML = "";
+
+            dests.forEach(d => {
+                destSelect.innerHTML += `<option value="${d.name} (${d.cost})">${d.name} (${d.cost})</option>`;
+            });
+
+            hotels.forEach(h => {
+                hotelSelect.innerHTML += `<option value="${h.name}">${h.name}</option>`;
+            });
+        }
+
+        function loadPreFilledBooking() {
+            if (currentUser) {
+                document.getElementById('booking-fullname').value = currentUser.name;
+                document.getElementById('booking-email').value = currentUser.email || "";
+            }
+        }
+
+        // USER PROFILE MODIFIER logic
+        function toggleProfileEdit(showEdit) {
+            if (showEdit) {
+                document.getElementById('profile-view').classList.add('hidden');
+                document.getElementById('profile-edit').classList.remove('hidden');
+                document.getElementById('edit-name').value = currentUser.name;
+                document.getElementById('edit-email').value = currentUser.email || "";
+                document.getElementById('edit-phone').value = currentUser.phone || "";
+            } else {
+                document.getElementById('profile-view').classList.remove('hidden');
+                document.getElementById('profile-edit').classList.add('hidden');
+            }
+        }
+
+        function saveUserProfile(event) {
+            event.preventDefault();
+            const updatedName = document.getElementById('edit-name').value;
+            const updatedEmail = document.getElementById('edit-email').value;
+            const updatedPhone = document.getElementById('edit-phone').value;
+
+            let users = JSON.parse(localStorage.getItem('registered_users')) || [];
+            let foundIndex = users.findIndex(u => u.username === currentUser.username);
+            
+            if (foundIndex > -1) {
+                users[foundIndex].name = updatedName;
+                users[foundIndex].email = updatedEmail;
+                users[foundIndex].phone = updatedPhone;
+                localStorage.setItem('registered_users', JSON.stringify(users));
+            }
+
+            let elite = JSON.parse(localStorage.getItem('elite_customers')) || [];
+            let eliteIndex = elite.findIndex(e => e.email === currentUser.email || e.name === currentUser.name);
+            if (eliteIndex > -1) {
+                elite[eliteIndex].name = updatedName;
+                elite[eliteIndex].email = updatedEmail;
+                localStorage.setItem('elite_customers', JSON.stringify(elite));
+            }
+
+            currentUser.name = updatedName;
+            currentUser.email = updatedEmail;
+            currentUser.phone = updatedPhone;
+
+            updateHeaderUserInfo();
+            loadUserProfile();
+            toggleProfileEdit(false);
+            alert("Profile saved successfully!");
+        }
+
+        // SEARCH & FILTER FUNCTIONALITIES
+        function filterDestCategory(category) {
+            activeFilterCategory = category;
+            loadDestinations();
+        }
+
+        function filterDestinations() {
+            loadDestinations();
+        }
+
+        // LOAD COMPONENTS LOGIC
+        function loadDestinations() {
+            const dests = JSON.parse(localStorage.getItem('destinations')) || [];
+            const searchQuery = document.getElementById('dest-search').value.toLowerCase().trim();
+            const container = document.getElementById('destinations-list');
+            container.innerHTML = "";
+            
+            let filtered = dests;
+
+            // Search query filter
+            if (searchQuery !== "") {
+                filtered = filtered.filter(d => d.name.toLowerCase().includes(searchQuery));
+            }
+
+            // Category tag filter
+            if (activeFilterCategory !== "All") {
+                filtered = filtered.filter(d => d.tag === activeFilterCategory);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="col-span-3 text-center text-gray-500 p-8">No destinations match your search.</p>`;
+                return;
+            }
+
+            filtered.forEach(d => {
+                const wish = JSON.parse(localStorage.getItem('wishlist')) || [];
+                const isWished = wish.some(w => w.id === d.id);
+                const wishColor = isWished ? 'text-red-500' : 'text-gray-400';
+                
+                container.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transition transform hover:-translate-y-1 duration-200">
+                        <img src="${d.img}" class="w-full h-48 object-cover" alt="${d.name}">
+                        <div class="p-4">
+                            <div class="flex justify-between items-center">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">${d.tag}</span>
+                                <button onclick="toggleWishlist(${d.id})" class="focus:outline-none"><i class="fa-solid fa-heart ${wishColor} text-xl transition hover:scale-125"></i></button>
+                            </div>
+                            <h4 class="font-bold text-lg mt-2 text-gray-800">${d.name}</h4>
+                            <p class="text-indigo-600 font-bold mt-1">${d.cost}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadPackages() {
+            const dests = JSON.parse(localStorage.getItem('destinations')) || [];
+            const container = document.getElementById('packages-list');
+            container.innerHTML = "";
+            dests.forEach(d => {
+                container.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-md border overflow-hidden p-5 flex flex-col justify-between transition transform hover:-translate-y-1 duration-200">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="text-xl font-bold text-indigo-700">${d.name} Tour</h4>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-bold">${d.tag}</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-1">4 Days & 3 Nights (Luxury Package)</p>
+                            <ul class="text-gray-600 text-xs space-y-2 mt-4">
+                                <li><i class="fa-solid fa-check text-green-500 mr-1"></i> Fast Class Flight Tickets Included</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-1"></i> Luxury 5-Star Stay</li>
+                                <li><i class="fa-solid fa-check text-green-500 mr-1"></i> Complimentary Gourmet Dinners</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 flex justify-between items-center">
+                            <span class="text-xl font-bold text-gray-800">${d.cost}</span>
+                            <button onclick="switchTab('booking')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-sm font-semibold transition shadow">Book Package</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadHotels() {
+            const hotels = JSON.parse(localStorage.getItem('hotels')) || [];
+            const container = document.getElementById('hotels-list');
+            container.innerHTML = "";
+            hotels.forEach(h => {
+                container.innerHTML += `
+                    <div class="bg-white rounded-lg shadow overflow-hidden transition transform hover:-translate-y-1 duration-200">
+                        <img src="${h.img}" class="w-full h-48 object-cover" alt="${h.name}">
+                        <div class="p-4">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded font-bold">${h.stars}</span>
+                            <h4 class="font-bold text-lg mt-2 text-gray-800">${h.name}</h4>
+                            <p class="text-gray-500 text-xs mt-1">Gourmet Dining, WiFi, Pool & Gym Access Included</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadFlights() {
+            const flights = JSON.parse(localStorage.getItem('flights')) || [];
+            const container = document.getElementById('flights-list');
+            container.innerHTML = "";
+            flights.forEach(f => {
+                container.innerHTML += `
+                    <div class="bg-white p-5 rounded-lg shadow-md border-l-4 border-indigo-500 flex justify-between items-center transition transform hover:-translate-y-1 duration-200">
+                        <div>
+                            <h4 class="font-bold text-lg text-gray-800"><i class="fa-solid fa-plane text-indigo-500 mr-1"></i> ${f.name}</h4>
+                            <p class="text-gray-500 text-sm mt-1">${f.type}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-indigo-600 font-bold">${f.price}</p>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded font-semibold mt-1 inline-block">Available</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleWishlist(id) {
+            const dests = JSON.parse(localStorage.getItem('destinations')) || [];
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            const item = dests.find(d => d.id === id);
+            const index = wishlist.findIndex(w => w.id === id);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+            } else {
+                wishlist.push(item);
+            }
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            loadDestinations();
+        }
+
+        function loadWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const container = document.getElementById('wishlist-list');
+            container.innerHTML = "";
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-3 text-center bg-white p-8 rounded-lg shadow-md">
+                        <i class="fa-solid fa-heart-crack text-slate-300 text-5xl mb-3"></i>
+                        <p class="text-gray-500">Your wishlist is empty. Go to destinations to add packages!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            wishlist.forEach(w => {
+                container.innerHTML += `
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <img src="${w.img}" class="w-full h-48 object-cover" alt="${w.name}">
+                        <div class="p-4 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">${w.name}</h4>
+                                <p class="text-indigo-600 font-bold mt-1">${w.cost}</p>
+                            </div>
+                            <button onclick="toggleWishlist(${w.id}); loadWishlist();" class="text-red-500 hover:text-red-700 transition transform hover:scale-110"><i class="fa-solid fa-trash text-lg"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadGallery() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = "";
+            const images = [
+                { url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80", title: "Sunny Beach Resort" },
+                { url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=400&q=80", title: "Canyon Jeep Drive" },
+                { url: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=400&q=80", title: "Jaipur Palace Heritage" },
+                { url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=400&q=80", title: "Udaipur Lake Palace" },
+                { url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=400&q=80", title: "Premium Infinity Pool" },
+                { url: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80", title: "Kumarakom Lake Villa" },
+                { url: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=400&q=80", title: "Jaipur Royal Welcome" },
+                { url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=400&q=80", title: "Ski Mountain Gulmarg" },
+                { url: "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=400&q=80", title: "Andaman Blue Lagoons" },
+                { url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80", title: "Mahabaleshwar Lake" },
+                { url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80", title: "Ooty Tea Valleys" },
+                { url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=400&q=80", title: "Darjeeling Train Rails" }
+            ];
+            images.forEach(img => {
+                container.innerHTML += `
+                    <div class="relative group rounded shadow overflow-hidden h-44">
+                        <img src="${img.url}" class="object-cover h-full w-full group-hover:scale-110 transition duration-300">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white font-bold text-sm">
+                            ${img.title}
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function loadUserProfile() {
+            if (currentUser) {
+                document.getElementById('profile-name').innerText = currentUser.name;
+                document.getElementById('profile-user').innerText = currentUser.username;
+                document.getElementById('profile-avatar').innerText = currentUser.name.charAt(0).toUpperCase();
+                document.getElementById('profile-email-text').innerText = currentUser.email || "N/A";
+                document.getElementById('profile-phone-text').innerText = currentUser.phone || "N/A";
+                document.getElementById('profile-status').innerText = currentUser.role === 'admin' ? "System Administrator" : "Regular Customer";
+            }
+        }
+
+        // LOAD CURRENT USER'S BOOKINGS
+        function loadMyBookings() {
+            const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            const container = document.getElementById('my-bookings-list');
+            container.innerHTML = "";
+
+            // Filter for bookings matching current user's name
+            const myBookings = bookings.filter(b => b.customerName === currentUser.name);
+
+            if (myBookings.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-500 py-8">You have no active bookings yet. Visit Live Booking to schedule.</p>`;
+                return;
+            }
+
+            myBookings.forEach(b => {
+                container.innerHTML += `
+                    <div class="border rounded-lg p-5 bg-indigo-50/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <span class="text-xs bg-indigo-600 text-white font-bold px-2 py-0.5 rounded">${b.id || 'BK-NEW'}</span>
+                            <h4 class="font-bold text-lg text-gray-800 mt-1">${b.destination}</h4>
+                            <p class="text-sm text-gray-500"><i class="fa-solid fa-hotel mr-1"></i> ${b.hotel} | <i class="fa-solid fa-calendar mr-1"></i> ${b.date}</p>
+                            <p class="text-xs text-gray-500 mt-1">Transport: ${b.transport} | Travelers: ${b.travelers} | Food: ${b.food}</p>
+                        </div>
+                        <button onclick="printBookingTicket('${b.id || 'BK-NEW'}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-4 py-2 rounded transition shadow-md">
+                            <i class="fa-solid fa-print mr-1"></i> Print Ticket
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        // TICKETING & INVOICE PRINTING POPUP CONTROLLER
+        function printBookingTicket(bookingId) {
+            const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            const b = bookings.find(x => x.id === bookingId);
+            
+            if (!b) return;
+
+            const printWindow = window.open('', '_blank', 'width=800,height=600');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Booking Invoice - Safar</title>
+                    <style>
+                        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 40px; color: #333; }
+                        .ticket-box { border: 2px dashed #4f46e5; padding: 30px; border-radius: 10px; background-color: #fcfcfc; }
+                        .header { text-align: center; border-bottom: 2px solid #ddd; padding-bottom: 20px; }
+                        .header h1 { margin: 0; color: #4f46e5; }
+                        .content { margin: 30px 0; line-height: 1.8; }
+                        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+                        .footer { text-align: center; border-top: 1px solid #eee; padding-top: 20px; font-size: 12px; color: #777; }
+                        .btn-print { background: #4f46e5; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+                        @media print { .btn-print { display: none; } }
+                    </style>
+                </head>
+                <body>
+                    <div class="ticket-box">
+                        <div class="header">
+                            <h1>Safar Tourism Management System</h1>
+                            <p>Premium Luxury Vacation Booking Invoice</p>
+                            <span style="font-weight:bold; background:#e0e7ff; color:#4f46e5; padding: 3px 8px; border-radius:3px;">Ticket ID: ${b.id || 'BK-NEW'}</span>
+                        </div>
+                        <div class="content">
+                            <div class="grid">
+                                <div>
+                                    <p><strong>Customer Name:</strong> ${b.customerName}</p>
+                                    <p><strong>Email ID:</strong> ${b.email}</p>
+                                    <p><strong>Travel Date:</strong> ${b.date}</p>
+                                    <p><strong>Number of Travelers:</strong> ${b.travelers}</p>
+                                </div>
+                                <div>
+                                    <p><strong>Selected Package:</strong> ${b.destination}</p>
+                                    <p><strong>Luxury Hotel Stay:</strong> ${b.hotel}</p>
+                                    <p><strong>Transport Mode:</strong> ${b.transport}</p>
+                                    <p><strong>Food Preference:</strong> ${b.food}</p>
+                                </div>
+                            </div>
+                            <p style="margin-top:20px; background:#fafafa; padding:10px; border-left:4px solid #4f46e5;"><strong>Special Request notes:</strong> ${b.special || 'No special requests'}</p>
+                        </div>
+                        <div class="footer">
+                            <p>Thank you for choosing Safar Tours & Travels. Wish you a happy journey!</p>
+                            <button onclick="window.print()" class="btn-print">Print this Invoice</button>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function loadEliteTable() {
+            const elite = JSON.parse(localStorage.getItem('elite_customers')) || [];
+            const body = document.getElementById('elite-table-body');
+            body.innerHTML = "";
+            elite.forEach(c => {
+                body.innerHTML += `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">${c.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${c.email}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${c.bookings} bookings</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-yellow-500 font-bold"><i class="fa-solid fa-crown mr-1"></i> Elite VIP</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function loadLedgerTable() {
+            const ledger = JSON.parse(localStorage.getItem('ledger')) || [];
+            const body = document.getElementById('ledger-table-body');
+            body.innerHTML = "";
+            ledger.forEach(l => {
+                body.innerHTML += `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-indigo-600 font-semibold">${l.id}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">${l.customer}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${l.package}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-green-600">${l.amount}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${l.date}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Live Booking Registration Handler
+        function handleNewBooking(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('booking-fullname').value;
+            const email = document.getElementById('booking-email').value;
+            const destPackage = document.getElementById('booking-destination').value;
+            const hotel = document.getElementById('booking-hotel').value;
+            const date = document.getElementById('booking-date').value;
+            const travelers = document.getElementById('booking-travelers').value;
+            const transport = document.getElementById('booking-transport').value;
+            const food = document.getElementById('booking-food').value;
+            const special = document.getElementById('booking-special').value;
+
+            const bookingId = "BK-" + Math.floor(1000 + Math.random() * 9000);
+
+            const newBooking = { 
+                id: bookingId,
+                customerName: fullName,
+                email: email,
+                destination: destPackage, 
+                hotel: hotel,
+                date: date, 
+                travelers: travelers, 
+                transport: transport,
+                food: food,
+                special: special
+            };
+            
+            let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            bookings.push(newBooking);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+
+            // Push Transaction Ledger Entry
+            let ledger = JSON.parse(localStorage.getItem('ledger')) || [];
+            const txnId = "TXN" + Math.floor(1000 + Math.random() * 9000);
+            
+            let cost = "₹35,000";
+            if (destPackage.includes("Goa")) cost = "₹25,000";
+            if (destPackage.includes("Kashmir")) cost = "₹45,000";
+            if (destPackage.includes("Kerala")) cost = "₹30,000";
+            if (destPackage.includes("Ladakh")) cost = "₹50,000";
+            if (destPackage.includes("Manali")) cost = "₹28,000";
+            if (destPackage.includes("Andaman")) cost = "₹55,000";
+            if (destPackage.includes("Mahabaleshwar")) cost = "₹18,000";
+            if (destPackage.includes("Ooty")) cost = "₹22,000";
+            if (destPackage.includes("Darjeeling")) cost = "₹26,000";
+
+            ledger.push({
+                id: txnId,
+                customer: fullName,
+                package: destPackage,
+                amount: cost,
+                date: date
+            });
+            localStorage.setItem('ledger', JSON.stringify(ledger));
+
+            // Sync with elite listings
+            let elite = JSON.parse(localStorage.getItem('elite_customers')) || [];
+            let client = elite.find(e => e.name === fullName || e.email === email);
+            if (client) {
+                client.bookings += 1;
+            } else {
+                elite.push({ name: fullName, email: email, bookings: 1 });
+            }
+            localStorage.setItem('elite_customers', JSON.stringify(elite));
+
+            alert("Booking successfully completed! Please check 'My Bookings' tab to view and print your ticket.");
+            updateStats();
+            document.getElementById('booking-form').reset();
+            switchTab('mybookings');
+        }
+
+        // Stats updates
+        function updateStats() {
+            const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            const elite = JSON.parse(localStorage.getItem('elite_customers')) || [];
+            const ledger = JSON.parse(localStorage.getItem('ledger')) || [];
+
+            let totalBookingsShow = bookings.length;
+            if (currentUser && currentUser.role !== 'admin') {
+                const myBookings = bookings.filter(b => b.customerName === currentUser.name);
+                totalBookingsShow = myBookings.length;
+            }
+
+            document.getElementById('stat-bookings').innerText = totalBookingsShow;
+            document.getElementById('stat-elite').innerText = elite.length;
+
+            let totalRevenue = 0;
+            ledger.forEach(l => {
+                const num = parseInt(l.amount.replace(/[^0-9]/g, ''));
+                totalRevenue += num;
+            });
+            document.getElementById('stat-revenue').innerText = "₹" + totalRevenue.toLocaleString('en-IN');
+        }
+
+        window.onload = function() {
+            initLocalStorage();
+            applyTranslations();
+        }
+    </script>
+</body>
+</html>
